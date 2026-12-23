@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#5B5CE6" />
   <title>SiPRIMA | SMA Negeri 38 Jakarta</title>
-  <link rel="icon" type="image/png" href="logo png samping.png">
 
   <!-- PWA Manifest sebagai Data URI (Single-File PWA) -->
   <link rel="manifest" href='data:application/manifest+json,{"name":"Sistem Inventori SMA Negeri 38 Jakarta","short_name":"Inventori 38","start_url":".","display":"standalone","background_color":"#F4F5F7","theme_color":"#5B5CE6","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%235B5CE6%27/%3E%3Ctext x=%2750%27 y=%2766%27 font-size=%2748%27 font-family=%27sans-serif%27 font-weight=%27bold%27 fill=%27white%27 text-anchor=%27middle%27%3E38%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}' />
@@ -67,6 +66,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1), color 0.35s ease;
     }
 
     /* Pastikan seluruh Pop-up & Toast SweetAlert2 tampil di atas #app-root */
@@ -112,7 +112,7 @@
       border: 1px solid #E5E7EB;
       border-radius: 1.25rem;
       box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .bento-card:hover {
       box-shadow: 0 10px 25px -5px rgba(91, 92, 230, 0.08);
@@ -138,45 +138,108 @@
       flex-direction: column;
       position: relative;
       z-index: 40;
-      transition: width 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s ease;
+      background: linear-gradient(180deg, #14161F 0%, #191C2A 100%);
+      transition: width 0.34s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
     }
 
-    /* Tombol Minimize / Maximize Sidebar Elegan */
-    .sidebar-collapse-btn {
-      position: absolute;
-      right: -13px;
-      top: 67px;
-      z-index: 50;
-      width: 26px;
-      height: 26px;
-      border-radius: 9999px;
-      background: #FFFFFF;
-      color: #4B5563;
-      border: 1px solid #E5E7EB;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    /* Header Modern Melayang & Smooth */
+    .app-header-bar {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.75);
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    #app-root.dark-mode .app-header-bar {
+      background: rgba(20, 22, 31, 0.86);
+      border-color: rgba(46, 51, 72, 0.85);
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Tombol Minimize / Maximize Sidebar Menempel di Header */
+    .header-sidebar-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 0.875rem;
+      background: linear-gradient(135deg, #EEF0FF 0%, #F5F3FF 100%);
+      color: #5B5CE6;
+      border: 1px solid rgba(91, 92, 230, 0.22);
+      box-shadow: 0 2px 8px rgba(91, 92, 230, 0.1);
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .sidebar-collapse-btn:hover {
-      background: #5B5CE6;
+    .header-sidebar-toggle:hover {
+      background: linear-gradient(135deg, #5B5CE6 0%, #7C73F5 100%);
       color: #FFFFFF;
-      border-color: #5B5CE6;
-      transform: scale(1.08);
-      box-shadow: 0 4px 12px rgba(91, 92, 230, 0.35);
+      border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(91, 92, 230, 0.32);
     }
-    #app-root.dark-mode .sidebar-collapse-btn {
-      background: #1E2130;
-      color: #D1D5DB;
-      border-color: #363C54;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    .header-sidebar-toggle:active {
+      transform: scale(0.95);
     }
-    #app-root.dark-mode .sidebar-collapse-btn:hover {
-      background: #5B5CE6;
+    #app-root.dark-mode .header-sidebar-toggle {
+      background: rgba(91, 92, 230, 0.16);
+      color: #A5B4FC;
+      border-color: rgba(129, 140, 248, 0.28);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    #app-root.dark-mode .header-sidebar-toggle:hover {
+      background: linear-gradient(135deg, #5B5CE6 0%, #7C73F5 100%);
       color: #FFFFFF;
-      border-color: #5B5CE6;
+      border-color: transparent;
     }
+
+    /* Tombol Identitas Pengelola di Sidebar */
+    .sidebar-profile-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(91, 92, 230, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar-profile-btn:hover {
+      background: linear-gradient(135deg, rgba(91, 92, 230, 0.35) 0%, rgba(124, 115, 245, 0.28) 100%);
+      border-color: rgba(165, 180, 252, 0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(91, 92, 230, 0.45);
+    }
+    .sidebar-profile-btn:hover .sidebar-profile-chevron {
+      transform: translateX(3px);
+      color: #FFFFFF;
+    }
+    .sidebar-profile-chevron {
+      transition: transform 0.25s ease, opacity 0.2s ease, max-width 0.28s ease, color 0.2s ease;
+    }
+
+    /* Tombol Logout Modern di Header */
+    .header-logout-btn {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .header-logout-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(239, 68, 68, 0.35);
+    }
+    #app-root.dark-mode .header-logout-btn {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+      border-color: rgba(244, 63, 94, 0.32) !important;
+      color: #FDA4AF !important;
+    }
+    #app-root.dark-mode .header-logout-btn:hover {
+      background-color: #E11D48 !important;
+      border-color: #E11D48 !important;
+      color: #FFFFFF !important;
+    }
+
     .mobile-bottom-nav {
       display: none;
     }
@@ -211,7 +274,11 @@
     #sidebar-nav button {
       transition: background-color 0.2s ease, color 0.2s ease, padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), gap 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .sidebar-user-row,
+    .sidebar-brand-header {
+      height: 66px;
+      padding: 0 1rem;
+      transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
     .sidebar-brand-row {
       transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), gap 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -224,20 +291,42 @@
 
     /* Mode Minimize Sidebar Khusus Desktop */
     @media (min-width: 1024px) {
+      .desktop-sidebar {
+        height: calc(100% - 1.5rem) !important;
+        margin: 0.75rem 0 0.75rem 0.75rem;
+        border-radius: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.32);
+      }
+      .app-header-bar {
+        min-height: 66px;
+        margin: 0.75rem 0.75rem 0 0.75rem;
+        border-radius: 1.25rem;
+        border: 1px solid rgba(229, 231, 235, 0.85);
+      }
+      #app-root.dark-mode .app-header-bar {
+        border-color: rgba(46, 51, 72, 0.9);
+      }
       .desktop-sidebar.collapsed {
         width: 84px;
       }
+      .desktop-sidebar.collapsed .sidebar-brand-header {
+        padding-left: 21px;
+        padding-right: 21px;
+      }
       .desktop-sidebar.collapsed .sidebar-brand-row {
         gap: 0;
-        padding-left: 0.25rem;
+        padding-left: 0;
       }
       .desktop-sidebar.collapsed .sidebar-brand-text,
       .desktop-sidebar.collapsed .sidebar-label,
-      .desktop-sidebar.collapsed .sidebar-user-info {
+      .desktop-sidebar.collapsed .sidebar-user-info,
+      .desktop-sidebar.collapsed .sidebar-profile-chevron {
         opacity: 0;
         max-width: 0;
         margin: 0;
         pointer-events: none;
+        overflow: hidden;
         transition: opacity 0.12s ease, max-width 0.28s cubic-bezier(0.4, 0, 0.2, 1), margin 0.28s ease;
       }
       .desktop-sidebar.collapsed .sidebar-group-title {
@@ -260,28 +349,21 @@
       }
       .desktop-sidebar.collapsed #sidebar-nav button {
         gap: 0;
-        padding-left: 1.375rem;
+        padding-left: 21px;
         padding-right: 0;
       }
-      .desktop-sidebar.collapsed .sidebar-user-row {
+      .desktop-sidebar.collapsed .sidebar-profile-btn {
         gap: 0;
-        padding-left: 0.45rem;
+        padding: 0.4375rem;
+        justify-content: center;
       }
-      .desktop-sidebar.collapsed #btn-logout-sidebar {
-        gap: 0;
-        padding-left: 0;
-        padding-right: 0;
-      }
-      .desktop-sidebar.collapsed #btn-toggle-sidebar-collapse i {
-        transform: rotate(180deg);
-      }
-      /* Dashboard & Data Barang presisi 100% viewport desktop tanpa scroll halaman */
+      /* Dashboard & Data Barang presisi 100% viewport desktop sejajar atas-bawah dengan Sidebar */
       #main-content.viewport-fit {
         overflow: hidden !important;
-        padding: 1.25rem 1.75rem !important;
+        padding: 0.75rem !important;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: 0.75rem;
       }
       #main-content.viewport-fit > * {
         margin-top: 0 !important;
@@ -435,8 +517,16 @@
 </head>
 <body>
   <div id="app-root">
+    <!-- ==================== LOADER INISIALISASI (CEGAH FLASH LOGIN SAAT REFRESH) ==================== -->
+    <div id="boot-loader" class="w-full h-full flex flex-col items-center justify-center gap-3 bg-[#F4F5F7]">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5B5CE6] to-[#7C73F5] flex items-center justify-center shadow-lg text-white">
+        <i class="fa-solid fa-circle-notch fa-spin text-xl"></i>
+      </div>
+      <p class="text-xs font-semibold text-gray-500">Memuat Sistem Inventori...</p>
+    </div>
+
     <!-- ==================== HALAMAN LOGIN ==================== -->
-    <div id="login-view" class="login-hero-bg relative w-full h-full overflow-y-auto flex items-center justify-center p-4">
+    <div id="login-view" class="hidden login-hero-bg relative w-full h-full overflow-y-auto flex items-center justify-center p-4">
       <!-- Dekorasi Orb Cahaya Latar Login -->
       <div class="pointer-events-none fixed top-10 left-10 w-72 h-72 rounded-full bg-[#5B5CE6]/25 blur-3xl animate-float-slow"></div>
       <div class="pointer-events-none fixed bottom-10 right-10 w-80 h-80 rounded-full bg-[#7C73F5]/20 blur-3xl animate-float-slow" style="animation-delay: -4s;"></div>
@@ -455,7 +545,7 @@
               </div>
               <div>
                 <h1 class="font-extrabold text-lg tracking-tight leading-none">SiPRIMA</h1>
-                <p class="text-xs text-gray-400 mt-1">Sistem Pengambilan Barang dan Inventarisasi Mandiri</p>
+                <p class="text-xs text-gray-400 mt-1">SMA Negeri 38 Jakarta</p>
               </div>
             </div>
 
@@ -473,14 +563,14 @@
               <i class="fa-solid fa-flask"></i> MODE PREVIEW AKTIF (DATA IN-MEMORY)
             </div>
             <div class="space-y-1.5 text-xs text-gray-300">
-              <p><span class="text-white font-semibold">Pengelola Barang (Admin):</span> <code class="bg-black/40 px-1.5 py-0.5 rounded">Username Admin</code> / <code class="bg-black/40 px-1.5 py-0.5 rounded">admin123</code></p>
-              <p><span class="text-white font-semibold">Pengambil Barang (User):</span> <code class="bg-black/40 px-1.5 py-0.5 rounded">Username</code> / <code class="bg-black/40 px-1.5 py-0.5 rounded">user123</code></p>
+              <p><span class="text-white font-semibold">Pengelola Barang (Admin):</span> <code class="bg-black/40 px-1.5 py-0.5 rounded">admin@sman38jkt.sch.id</code> / <code class="bg-black/40 px-1.5 py-0.5 rounded">admin123</code></p>
+              <p><span class="text-white font-semibold">Pengambil Barang (User):</span> <code class="bg-black/40 px-1.5 py-0.5 rounded">budi.guru</code> / <code class="bg-black/40 px-1.5 py-0.5 rounded">user123</code></p>
             </div>
           </div>
 
           <div class="relative z-10 mt-6 pt-4 border-t border-white/10 text-xs text-gray-400 flex items-center justify-between">
-            <span>&copy; 2027 SMA Negeri 38 Jakarta</span>
-            <span class="px-2.5 py-1 rounded-full bg-white/10 text-white font-medium">SiPRIMA v2.0</span>
+            <span>&copy; 2026 SMA Negeri 38 Jakarta</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-white font-medium">Enterprise v2.0</span>
           </div>
         </div>
 
@@ -555,14 +645,9 @@
       <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 lg:hidden"></div>
 
       <!-- Fixed Left Sidebar (Desktop) / Drawer (Mobile) -->
-      <aside id="app-sidebar" class="desktop-sidebar bg-[#14161F] text-white h-full border-r border-white/10">
-        <!-- Tombol Minimize/Maximize Sidebar (Desktop) -->
-        <button id="btn-toggle-sidebar-collapse" type="button" onclick="window.toggleSidebarCollapse()" title="Minimize / Perkecil Sidebar" class="hidden lg:inline-flex sidebar-collapse-btn">
-          <i class="fa-solid fa-chevron-left text-[10px] transition-transform duration-300"></i>
-        </button>
-
+      <aside id="app-sidebar" class="desktop-sidebar text-white overflow-hidden">
         <!-- Brand Header -->
-        <div class="sidebar-brand-header p-5 flex items-center justify-between border-b border-white/10">
+        <div class="sidebar-brand-header flex items-center justify-between border-b border-white/10 shrink-0">
           <div onclick="window.goToHomeDashboard()" title="Kembali ke Dashboard" class="sidebar-brand-row flex items-center gap-3 min-w-0 cursor-pointer group">
             <div id="sidebar-logo-box" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#5B5CE6] to-[#7C73F5] flex items-center justify-center shadow-md overflow-hidden ring-2 ring-white/15 group-hover:ring-indigo-400 transition shrink-0">
               <img id="sidebar-logo-img" src="logo png samping.png" alt="Logo SMA Negeri 38 Jakarta" class="w-full h-full object-contain hidden" />
@@ -584,65 +669,73 @@
         </div>
 
         <!-- Menu List -->
-        <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+        <nav id="sidebar-nav" class="dark-scroll flex-1 overflow-y-auto px-3 py-4 space-y-1">
           <!-- Diisi dinamis sesuai RBAC -->
         </nav>
 
-        <!-- Sidebar Footer User Info & Logout -->
-        <div class="p-4 border-t border-white/10 bg-[#1A1D29]">
-          <div class="sidebar-user-row flex items-center gap-3 mb-3 cursor-pointer" onclick="window.navigateTo('profile')" title="Profil Saya">
-            <div id="sidebar-avatar" class="w-9 h-9 rounded-full bg-[#5B5CE6] flex items-center justify-center text-xs font-bold text-white shrink-0">AD</div>
-            <div class="sidebar-user-info min-w-0 flex-1">
-              <div id="sidebar-user-name" class="text-xs font-semibold text-white truncate">Admin</div>
-              <div id="sidebar-user-role" class="text-[11px] text-indigo-300 truncate">Pengelola Barang</div>
+        <!-- Sidebar Footer: Tombol Identitas Pengelola Modern -->
+        <div class="p-3.5 border-t border-white/10 bg-black/20">
+          <button type="button" onclick="window.navigateTo('profile')" title="Buka Profil Pengguna" class="sidebar-profile-btn group">
+            <div class="relative shrink-0">
+              <div id="sidebar-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5B5CE6] to-[#7C73F5] flex items-center justify-center text-xs font-extrabold text-white shadow-md ring-2 ring-white/15">AD</div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#191C2A]"></span>
             </div>
-          </div>
-          <button id="btn-logout-sidebar" type="button" onclick="window.confirmLogout()" title="Keluar (Logout)" class="w-full py-2 px-3 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
-            <i class="fa-solid fa-right-from-bracket"></i> <span class="sidebar-label">Keluar (Logout)</span>
+            <div class="sidebar-user-info min-w-0 flex-1">
+              <div id="sidebar-user-name" class="text-xs font-bold text-white truncate leading-tight">Admin</div>
+              <div id="sidebar-user-role" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-indigo-500/25 text-[10px] font-semibold text-indigo-200 truncate max-w-full">Pengelola Barang</div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-[11px] text-gray-400 sidebar-profile-chevron shrink-0"></i>
           </button>
         </div>
       </aside>
 
       <!-- Main Workspace -->
       <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-        <!-- Top Bar Glassmorphism -->
-        <header class="glass-surface border-b border-gray-200 px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4 shrink-0 z-30">
+        <!-- Top Bar Glassmorphism Modern -->
+        <header class="app-header-bar px-4 lg:px-6 py-3 flex items-center justify-between gap-4 shrink-0 z-30">
           <div class="flex items-center gap-3 min-w-0">
-            <button id="btn-open-sidebar" class="mobile-header-btn w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center text-gray-700 hover:bg-gray-50">
+            <!-- Tombol Drawer Sidebar (Mobile) -->
+            <button id="btn-open-sidebar" class="mobile-header-btn w-10 h-10 rounded-xl bg-white border border-gray-200 items-center justify-center text-gray-700 hover:bg-gray-50 transition">
               <i class="fa-solid fa-bars"></i>
             </button>
+            <!-- Tombol Minimize / Maximize Sidebar Menempel di Header (Desktop) -->
+            <button id="btn-toggle-sidebar-collapse" type="button" onclick="window.toggleSidebarCollapse()" title="Minimize Sidebar" class="hidden lg:inline-flex header-sidebar-toggle shrink-0">
+              <i id="sidebar-toggle-icon" class="fa-solid fa-angles-left text-sm transition-transform duration-300"></i>
+            </button>
             <div class="min-w-0">
-              <h2 id="page-title" class="text-lg lg:text-xl font-bold text-gray-900 truncate">Dashboard</h2>
-              <p id="page-subtitle" class="text-xs text-gray-500 truncate">Ringkasan inventori &amp; aktivitas SMA Negeri 38 Jakarta</p>
+              <h2 id="page-title" class="text-lg lg:text-xl font-bold text-gray-900 truncate leading-tight">Dashboard</h2>
+              <p id="page-subtitle" class="text-xs text-gray-500 truncate mt-0.5">Ringkasan inventori &amp; aktivitas SMA Negeri 38 Jakarta</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 shrink-0">
-            <!-- Session Indicator -->
-            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs text-gray-600">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span id="header-clock" class="font-medium tabular-nums">--:--</span>
+          <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <!-- Session Indicator: Hari, Tanggal, Tahun & Jam Clean -->
+            <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-xs text-gray-600 shadow-xs transition-colors duration-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+              <span id="header-date" class="hidden md:inline font-medium text-gray-500 whitespace-nowrap">---, -- --- ----</span>
+              <span class="hidden md:inline text-gray-300 dark:text-gray-600">|</span>
+              <span id="header-clock" class="font-bold text-gray-800 tabular-nums whitespace-nowrap">--:--</span>
             </div>
             <!-- Tombol Mode Day & Night -->
-            <button id="btn-theme-toggle" type="button" onclick="window.toggleThemeMode()" class="h-10 px-3 rounded-full bg-white border border-gray-200 flex items-center justify-center gap-1.5 text-gray-700 hover:text-[#5B5CE6] hover:border-[#5B5CE6] transition" title="Ganti Mode Day / Night">
+            <button id="btn-theme-toggle" type="button" onclick="window.toggleThemeMode()" class="h-10 px-3.5 rounded-full bg-white border border-gray-200 flex items-center justify-center gap-1.5 text-gray-700 hover:text-[#5B5CE6] hover:border-[#5B5CE6] shadow-xs transition" title="Ganti Mode Day / Night">
               <i id="theme-toggle-icon" class="fa-solid fa-moon text-indigo-500"></i>
               <span id="theme-toggle-text" class="hidden sm:inline text-xs font-semibold">Night</span>
             </button>
             <!-- Low Stock Notification Bell -->
-            <button id="btn-notif-bell" onclick="window.showLowStockModal()" class="relative w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:text-[#5B5CE6] hover:border-[#5B5CE6] transition" title="Notifikasi Stok Menipis">
+            <button id="btn-notif-bell" onclick="window.showLowStockModal()" class="relative w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:text-[#5B5CE6] hover:border-[#5B5CE6] shadow-xs transition" title="Notifikasi Stok Menipis">
               <i class="fa-regular fa-bell"></i>
               <span id="notif-badge" class="hidden absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
             </button>
-            <!-- Profile Button -->
-            <button onclick="window.navigateTo('profile')" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white border border-gray-200 hover:border-[#5B5CE6] transition">
-              <div id="header-avatar" class="w-7 h-7 rounded-full bg-[#5B5CE6] text-white text-xs font-bold flex items-center justify-center">AD</div>
-              <span id="header-user-name" class="hidden md:inline text-xs font-semibold text-gray-800 max-w-[120px] truncate">Admin</span>
+            <!-- Tombol Logout di Header Pojok Kanan Atas -->
+            <button id="btn-logout-header" type="button" onclick="window.confirmLogout()" title="Keluar (Logout)" class="header-logout-btn h-10 px-3.5 sm:px-4 rounded-full bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 hover:border-rose-500 flex items-center justify-center gap-2 text-xs font-bold">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span class="hidden md:inline">Logout</span>
             </button>
           </div>
         </header>
 
         <!-- Dynamic Content Container -->
-        <main id="main-content" class="main-scroll-area flex-1 overflow-y-auto p-4 lg:p-8 space-y-6">
+        <main id="main-content" class="main-scroll-area flex-1 overflow-y-auto p-4 lg:p-3 space-y-6">
           <!-- Konten halaman dirender di sini -->
         </main>
       </div>
@@ -839,8 +932,49 @@
     };
 
     // ==================== HAK AKSES (RBAC) & AUTO-LOGOUT SESSION ====================
+    const SESSION_STORAGE_KEY = 'sim_inventori_sman38_session_v2';
+
+    function saveSession(userObj, remember = false) {
+      const serialized = JSON.stringify(userObj);
+      if (remember) {
+        try { localStorage.setItem(SESSION_STORAGE_KEY, serialized); } catch (_) {}
+        try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+      } else {
+        try { sessionStorage.setItem(SESSION_STORAGE_KEY, serialized); } catch (_) {}
+        try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+      }
+    }
+
+    function loadSavedSession() {
+      let raw = null;
+      try { raw = localStorage.getItem(SESSION_STORAGE_KEY); } catch (_) {}
+      if (!raw) {
+        try { raw = sessionStorage.getItem(SESSION_STORAGE_KEY); } catch (_) {}
+      }
+      try {
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearSavedSession() {
+      try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+      try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+    }
+
     function isAdmin() {
       return state.currentUser && state.currentUser.role === 'admin';
+    }
+
+    function isTransactionOwnedByCurrentUser(tx) {
+      if (!state.currentUser || !tx) return false;
+      if (tx.pengambilId) {
+        return String(tx.pengambilId) === String(state.currentUser.id);
+      }
+      const txName = String(tx.namaPengambil || '').trim().toLowerCase();
+      const myName = String(state.currentUser.namaLengkap || '').trim().toLowerCase();
+      return Boolean(txName && myName && txName === myName);
     }
 
     function requireAdmin() {
@@ -1069,8 +1203,10 @@
       state.sidebarCollapsed = !state.sidebarCollapsed;
       const aside = document.getElementById('app-sidebar');
       const btn = document.getElementById('btn-toggle-sidebar-collapse');
+      const icon = document.getElementById('sidebar-toggle-icon');
       if (aside) aside.classList.toggle('collapsed', state.sidebarCollapsed);
-      if (btn) btn.title = state.sidebarCollapsed ? 'Perluas Sidebar' : 'Minimize / Perkecil Sidebar';
+      if (btn) btn.title = state.sidebarCollapsed ? 'Maximize Sidebar' : 'Minimize Sidebar';
+      if (icon) icon.style.transform = state.sidebarCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
     };
 
     function applyThemeUI() {
@@ -1089,11 +1225,16 @@
     window.toggleThemeMode = function() {
       state.darkMode = !state.darkMode;
       applyThemeUI();
-      if (state.currentPage === 'dashboard' && state.currentUser) {
-        if (state.chartInstance) { state.chartInstance.destroy(); state.chartInstance = null; }
-        buildDashboardChart();
+      if (state.chartInstance) {
+        const textColor = state.darkMode ? '#D1D5DB' : '#4B5563';
+        const gridColor = state.darkMode ? 'rgba(255, 255, 255, 0.08)' : '#F1F5F9';
+        state.chartInstance.data.datasets[1].backgroundColor = state.darkMode ? '#38BDF8' : '#14161F';
+        state.chartInstance.options.plugins.legend.labels.color = textColor;
+        state.chartInstance.options.scales.y.ticks.color = textColor;
+        state.chartInstance.options.scales.y.grid.color = gridColor;
+        state.chartInstance.options.scales.x.ticks.color = textColor;
+        state.chartInstance.update('none');
       }
-      showToast('info', state.darkMode ? 'Mode Night aktif' : 'Mode Day aktif');
     };
 
     function compressImageToDataURL(file, maxSize = 256) {
@@ -1176,12 +1317,12 @@
           tabAdmin.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#14161F] text-white shadow';
           tabUser.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all text-gray-600 hover:text-gray-900';
           idLabel.textContent = 'Email Pengelola Barang (Admin)';
-          idInput.placeholder = 'User Admin';
+          idInput.placeholder = 'contoh: admin@sman38jkt.sch.id';
         } else {
           tabUser.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#5B5CE6] text-white shadow';
           tabAdmin.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all text-gray-600 hover:text-gray-900';
           idLabel.textContent = 'Username Pengambil Barang';
-          idInput.placeholder = 'Username';
+          idInput.placeholder = 'contoh: budi.guru';
         }
       };
 
@@ -1239,7 +1380,7 @@
               u.status === 'Aktif'
             );
             if (!found) throw new Error('Username atau password salah, atau akun tidak sesuai peran.');
-            await completeLogin(found);
+            await completeLogin(found, { remember });
           } else {
             // MODE PRODUKSI: Hybrid Firebase Auth (Admin) & Firestore Query (User)
             if (!fbAuth || !fbDb) throw new Error('Koneksi Firebase belum siap. Periksa firebaseConfig.');
@@ -1258,7 +1399,7 @@
                 namaLengkap: cred.user.displayName || state.settings.namaPengurus || 'Pengelola Barang',
                 role: 'admin',
                 jabatan: 'Pengelola Barang / Admin'
-              });
+              }, { remember });
             } else {
               // Pengambil Barang: Cocokkan Username & Password Hash langsung ke Firestore
               const pwdHash = await hashPassword(password);
@@ -1272,7 +1413,7 @@
               const docUser = { id: snap.docs[0].id, ...snap.docs[0].data() };
               if (docUser.status && docUser.status !== 'Aktif') throw new Error('Akun Anda sedang dinonaktifkan.');
               await syncAllFromFirestore();
-              await completeLogin({ ...docUser, role: 'user' });
+              await completeLogin({ ...docUser, role: 'user' }, { remember });
             }
           }
         } catch (err) {
@@ -1287,11 +1428,12 @@
           btn.innerHTML = '<span>Masuk Sekarang</span><i class="fa-solid fa-arrow-right"></i>';
         }
       });
+
       // Logout confirmation handler
       window.confirmLogout = function() {
         Swal.fire({
           title: 'Konfirmasi Logout',
-          text: 'Apakah Anda yakin ingin keluar dari sesi saat ini?',
+          text: 'Apakah Anda yakin ingin keluar dari sistem?',
           icon: 'question',
           showCancelButton: true,
           confirmButtonColor: '#EF4444',
@@ -1304,34 +1446,48 @@
       };
     }
 
-    async function completeLogin(userObj) {
+    async function completeLogin(userObj, opts = {}) {
       state.currentUser = userObj;
+      state.selectedHistId = null;
+      state.histUser = '';
+      if (!opts.isRestore) {
+        saveSession(userObj, Boolean(opts.remember));
+      }
       syncLogoUI();
+      const loader = document.getElementById('boot-loader');
+      if (loader) loader.classList.add('hidden');
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('main-shell').classList.remove('hidden');
 
       const initials = (userObj.namaLengkap || 'US').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
       document.getElementById('sidebar-avatar').textContent = initials;
-      document.getElementById('header-avatar').textContent = initials;
       document.getElementById('sidebar-user-name').textContent = userObj.namaLengkap;
-      document.getElementById('header-user-name').textContent = userObj.namaLengkap;
       document.getElementById('sidebar-user-role').textContent = userObj.role === 'admin' ? 'Pengelola Barang' : 'Pengambil Barang';
 
       renderNavigation();
       updateLowStockBadge();
       resetInactivityTimer();
       window.navigateTo('dashboard');
-      showToast('success', 'Login berhasil! Selamat datang, ' + userObj.namaLengkap);
+      if (!opts.isRestore) {
+        showToast('success', 'Login berhasil! Selamat datang, ' + userObj.namaLengkap);
+      }
     }
 
     async function performLogout(isAuto = false) {
       if (state.inactivityTimer) clearTimeout(state.inactivityTimer);
+      clearSavedSession();
       if (!IS_PREVIEW && fbAuth && fbMod.signOut) {
         try { await fbMod.signOut(fbAuth); } catch (_) {}
       }
       state.currentUser = null;
       state.cartIn = [];
       state.cartOut = [];
+      state.selectedHistId = null;
+      state.histStart = '';
+      state.histEnd = '';
+      state.histItem = '';
+      state.histUser = '';
+      state.histQuery = '';
       document.getElementById('login-password').value = '';
       document.getElementById('main-shell').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
@@ -1483,6 +1639,15 @@
       return sortItemsByKode(state.items.filter(i => Number(i.jumlah) <= limit));
     }
 
+    function getAlmostEmptyItems() {
+      const limit = Number(state.settings.batasStokMenipis) || 10;
+      return sortItemsByKode(state.items.filter(i => Number(i.jumlah) > 0 && Number(i.jumlah) <= limit));
+    }
+
+    function getOutOfStockItems() {
+      return sortItemsByKode(state.items.filter(i => Number(i.jumlah) <= 0));
+    }
+
     function updateLowStockBadge() {
       const low = getLowStockItems();
       const badge = document.getElementById('notif-badge');
@@ -1506,7 +1671,7 @@
               </div>
               <span class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-bold tabular-nums">${i.jumlah} ${sanitize(i.satuan)}</span>
             </div>`).join('')}</div>`;
-      openModal('Notifikasi Stok Hampir Habis', html);
+      openModal('Notifikasi', html);
     };
 
     // ==================== 1. DASHBOARD PREMIUM (BENTO-FINTECH) ====================
@@ -1521,13 +1686,15 @@
       const txOutThisMonth = state.transactions_out.filter(t => (t.tanggal || '').startsWith(activeMonthPrefix));
       const totalMasuk = txInThisMonth.reduce((s, t) => s + (t.items || []).reduce((a, b) => a + Number(b.qty || 0), 0), 0);
       const totalKeluar = txOutThisMonth.reduce((s, t) => s + (t.items || []).reduce((a, b) => a + Number(b.qty || 0), 0), 0);
-      const lowStock = getLowStockItems();
+      const almostEmpty = getAlmostEmptyItems();
+      const outOfStock = getOutOfStockItems();
+      const lowStockTotal = almostEmpty.length + outOfStock.length;
 
       // Gabungkan aktivitas terbaru (sesuai hak akses)
       const allAct = [
         ...(isAdmin() ? state.transactions_in.map(t => ({ ...t, _type: 'MASUK', _actor: t.penginput })) : []),
         ...state.transactions_out
-          .filter(t => isAdmin() || t.pengambilId === state.currentUser.id || t.namaPengambil === state.currentUser.namaLengkap)
+          .filter(t => isAdmin() || isTransactionOwnedByCurrentUser(t))
           .map(t => ({ ...t, _type: 'KELUAR', _actor: t.namaPengambil }))
       ].sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '')).slice(0, 30);
 
@@ -1535,12 +1702,12 @@
 
       el.innerHTML = `
         <!-- 5 Card Statistik Premium -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 lg:gap-4 shrink-0">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 shrink-0">
           ${statCard('Total Jenis Barang', totalJenis, 'SKU terdaftar', 'fa-layer-group', 'text-[#5B5CE6] bg-indigo-50')}
           ${statCard('Total Stok Barang', totalBarang, 'Akumulasi unit', 'fa-boxes-stacked', 'text-emerald-600 bg-emerald-50')}
           ${statCard('Barang Masuk', totalMasuk, `${txInThisMonth.length} trx &bull; ${activeMonthLabel}`, 'fa-circle-arrow-down', 'text-sky-600 bg-sky-50')}
           ${statCard('Barang Keluar', totalKeluar, `${txOutThisMonth.length} trx &bull; ${activeMonthLabel}`, 'fa-arrow-up-from-bracket', 'text-violet-600 bg-violet-50')}
-          ${statCard('Stok Menipis', lowStock.length, `Batas ≤ ${state.settings.batasStokMenipis}`, 'fa-triangle-exclamation', 'text-rose-600 bg-rose-50')}
+          ${statCard('Stok Menipis / Habis', lowStockTotal, `${almostEmpty.length} menipis &bull; ${outOfStock.length} habis`, 'fa-triangle-exclamation', 'text-rose-600 bg-rose-50')}
         </div>
 
         <!-- Grafik Barang Masuk & Keluar (Hari / Bulan / Tahun) -->
@@ -1563,17 +1730,17 @@
           </div>
         </div>
 
-        <!-- Panel Kontras Gelap & Bento Widgets (Referensi UI) -->
-        <div class="dark-bento-panel p-4 lg:p-5 lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 lg:overflow-hidden">
+        <!-- Panel Kontras Gelap & Bento Widgets (Aktivitas, Stok Hampir Habis, Stok Habis, Barang Terbaru) -->
+        <div class="dark-bento-panel p-4 lg:p-5 lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:overflow-hidden">
           <!-- Widget 1: Aktivitas Terbaru -->
-          <div class="lg:col-span-5 flex flex-col lg:min-h-0">
+          <div class="lg:col-span-4 flex flex-col lg:min-h-0">
             <div class="flex items-center justify-between mb-3 shrink-0">
               <h3 class="text-sm font-bold text-white flex items-center gap-2">
                 <i class="fa-solid fa-bolt text-indigo-400"></i> Aktivitas Terbaru
               </h3>
               <button onclick="window.navigateTo('history')" class="text-xs text-indigo-300 hover:underline">Lihat Semua</button>
             </div>
-            <div class="dark-scroll space-y-2 max-h-[260px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto pr-1.5">
+            <div class="dark-scroll space-y-2 max-h-[215px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto pr-1.5">
               ${allAct.length === 0 ? '<p class="text-xs text-gray-400 py-6 text-center">Belum ada aktivitas transaksi.</p>' : allAct.map((a, idx) => {
                 const qty = (a.items || []).reduce((s, x) => s + Number(x.qty || 0), 0);
                 return `
@@ -1591,46 +1758,75 @@
             </div>
           </div>
 
-          <!-- Widget 2 & 3: Stok Hampir Habis & Barang Terbaru -->
-          <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4 lg:min-h-0">
+          <!-- Widget 2, 3 & 4: Stok Hampir Habis, Stok Habis, dan Barang Terbaru -->
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-3.5 lg:min-h-0">
+            <!-- Kotak Stok Hampir Habis (0 < stok <= batas) -->
             <div class="indigo-gradient-card p-4 flex flex-col justify-between lg:min-h-0">
               <div class="flex flex-col lg:min-h-0 flex-1">
                 <div class="flex items-center justify-between mb-2.5 shrink-0">
-                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-100">Stok Hampir Habis</span>
-                  <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-bell text-xs"></i></span>
+                  <div class="min-w-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-100 block truncate">Stok Hampir Habis</span>
+                    <span class="text-[10px] text-indigo-200">1 &ndash; ${state.settings.batasStokMenipis} unit</span>
+                  </div>
+                  <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation text-xs text-amber-200"></i></span>
                 </div>
-                <div class="dark-scroll space-y-2 overflow-y-auto flex-1 lg:min-h-0 pr-1">
-                  ${lowStock.length === 0 ? '<p class="text-xs text-indigo-100 py-4">Semua stok dalam batas aman.</p>' : lowStock.map(i => `
-                    <div class="bg-white/15 backdrop-blur-xs rounded-xl p-2.5 flex items-center justify-between">
+                <div class="dark-scroll space-y-2 max-h-[210px] lg:max-h-none overflow-y-auto flex-1 lg:min-h-0 pr-1">
+                  ${almostEmpty.length === 0 ? '<p class="text-xs text-indigo-100 py-4 text-center">Tidak ada stok menipis.</p>' : almostEmpty.map(i => `
+                    <div class="bg-white/15 backdrop-blur-xs rounded-xl p-2.5 flex items-center justify-between gap-2">
                       <div class="min-w-0">
                         <div class="text-xs font-bold truncate">${sanitize(i.namaBarang)}</div>
                         <div class="text-[10px] text-indigo-100">${sanitize(i.kodeBarang)}</div>
                       </div>
-                      <span class="px-2.5 py-0.5 rounded-full bg-white text-[#5B5CE6] text-xs font-extrabold tabular-nums shrink-0">${i.jumlah} ${sanitize(i.satuan)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white text-[#5B5CE6] text-[11px] font-extrabold tabular-nums shrink-0">${i.jumlah} ${sanitize(i.satuan)}</span>
                     </div>`).join('')}
                 </div>
               </div>
-              ${isAdmin() ? `<button onclick="window.navigateTo('in')" class="mt-3 shrink-0 w-full py-2 rounded-full bg-white text-[#5B5CE6] font-bold text-xs hover:bg-indigo-50 transition">+ Tambah Stok (Barang Masuk)</button>` : ''}
+              ${isAdmin() ? `<button onclick="window.navigateTo('in')" class="mt-3 shrink-0 w-full py-2 rounded-full bg-white text-[#5B5CE6] font-bold text-[11px] hover:bg-indigo-50 transition">+ Tambah Stok</button>` : ''}
             </div>
 
+            <!-- Kotak Stok Habis (stok === 0) -->
+            <div class="rounded-2xl p-4 flex flex-col justify-between bg-gradient-to-br from-rose-600 to-rose-500 text-white shadow-lg lg:min-h-0">
+              <div class="flex flex-col lg:min-h-0 flex-1">
+                <div class="flex items-center justify-between mb-2.5 shrink-0">
+                  <div class="min-w-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-100 block truncate">Stok Habis</span>
+                    <span class="text-[10px] text-rose-200">Perlu segera restok</span>
+                  </div>
+                  <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-box-open text-xs"></i></span>
+                </div>
+                <div class="dark-scroll space-y-2 max-h-[210px] lg:max-h-none overflow-y-auto flex-1 lg:min-h-0 pr-1">
+                  ${outOfStock.length === 0 ? '<p class="text-xs text-rose-100 py-4 text-center">Tidak ada stok yang habis.</p>' : outOfStock.map(i => `
+                    <div class="bg-black/20 backdrop-blur-xs rounded-xl p-2.5 flex items-center justify-between gap-2 border border-white/10">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold truncate">${sanitize(i.namaBarang)}</div>
+                        <div class="text-[10px] text-rose-100">${sanitize(i.kodeBarang)}</div>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-white text-rose-600 text-[11px] font-extrabold tabular-nums shrink-0">0 ${sanitize(i.satuan)}</span>
+                    </div>`).join('')}
+                </div>
+              </div>
+              ${isAdmin() ? `<button onclick="window.navigateTo('in')" class="mt-3 shrink-0 w-full py-2 rounded-full bg-white text-rose-600 font-bold text-[11px] hover:bg-rose-50 transition">+ Restok Sekarang</button>` : ''}
+            </div>
+
+            <!-- Kotak Barang Terbaru -->
             <div class="bg-[#1E2130] rounded-2xl p-4 flex flex-col justify-between border border-white/5 lg:min-h-0">
               <div class="flex flex-col lg:min-h-0 flex-1">
                 <div class="flex items-center justify-between mb-2.5 shrink-0">
                   <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Barang Terbaru</span>
-                  <i class="fa-solid fa-box-open text-indigo-400"></i>
+                  <i class="fa-solid fa-boxes-stacked text-indigo-400"></i>
                 </div>
-                <div class="dark-scroll space-y-2 overflow-y-auto flex-1 lg:min-h-0 pr-1">
+                <div class="dark-scroll space-y-2 max-h-[210px] lg:max-h-none overflow-y-auto flex-1 lg:min-h-0 pr-1">
                   ${latestItems.length === 0 ? '<p class="text-xs text-gray-400 py-4">Belum ada data barang.</p>' : latestItems.map(i => `
                     <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-white/5 last:border-0">
                       <div class="min-w-0">
                         <div class="text-xs font-semibold text-white truncate">${sanitize(i.namaBarang)}</div>
-                        <div class="text-[10px] text-gray-400">${sanitize(i.kategori)} &bull; ${sanitize(i.lokasiRuangan)}</div>
+                        <div class="text-[10px] text-gray-400 truncate">${sanitize(i.kategori)} &bull; ${sanitize(i.lokasiRuangan)}</div>
                       </div>
-                      <span class="text-xs font-bold text-emerald-400 tabular-nums shrink-0">${i.jumlah} ${sanitize(i.satuan)}</span>
+                      <span class="text-xs font-bold ${Number(i.jumlah) <= 0 ? 'text-rose-400' : 'text-emerald-400'} tabular-nums shrink-0">${i.jumlah} ${sanitize(i.satuan)}</span>
                     </div>`).join('')}
                 </div>
               </div>
-              ${isAdmin() ? `<button onclick="window.navigateTo('items')" class="mt-3 shrink-0 w-full py-2 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition">Kelola Data Barang</button>` : ''}
+              ${isAdmin() ? `<button onclick="window.navigateTo('items')" class="mt-3 shrink-0 w-full py-2 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-[11px] transition">Kelola Data Barang</button>` : ''}
             </div>
           </div>
         </div>
@@ -2511,14 +2707,14 @@
       let list = [
         ...(isAdmin() ? state.transactions_in.map(t => ({ ...t, _type: 'MASUK', _actor: t.penginput, _note: t.keterangan || 'Barang Masuk' })) : []),
         ...state.transactions_out
-          .filter(t => isAdmin() || t.pengambilId === state.currentUser.id || t.namaPengambil === state.currentUser.namaLengkap)
+          .filter(t => isAdmin() || isTransactionOwnedByCurrentUser(t))
           .map(t => ({ ...t, _type: 'KELUAR', _actor: t.namaPengambil, _note: t.keperluan || '-' }))
       ];
 
       if (state.histStart) list = list.filter(t => (t.tanggal || '') >= state.histStart);
       if (state.histEnd) list = list.filter(t => (t.tanggal || '') <= state.histEnd);
       if (state.histItem) list = list.filter(t => (t.items || []).some(i => i.nama === state.histItem));
-      if (state.histUser) list = list.filter(t => t._actor === state.histUser);
+      if (isAdmin() && state.histUser) list = list.filter(t => t._actor === state.histUser);
       if (state.histQuery) {
         const q = state.histQuery.toLowerCase();
         list = list.filter(t =>
@@ -2540,7 +2736,7 @@
 
       el.innerHTML = `
         <!-- Filter Bar -->
-        <div class="bento-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bento-card p-4 grid grid-cols-1 sm:grid-cols-2 ${isAdmin() ? 'lg:grid-cols-5' : 'lg:grid-cols-4'} gap-3">
           <input id="history-search-input" type="text" value="${sanitize(state.histQuery)}" oninput="window.updateHistFilter('histQuery', this.value)" placeholder="Pencarian cepat ID / keperluan..."
             class="px-3.5 py-2 rounded-full border border-gray-200 text-xs outline-none focus:border-[#5B5CE6]" />
           <input type="date" value="${state.histStart}" onchange="window.updateHistFilter('histStart', this.value)" title="Dari Tanggal"
@@ -2551,10 +2747,11 @@
             <option value="">Semua Barang</option>
             ${allItemNames.map(n => `<option value="${sanitize(n)}" ${state.histItem === n ? 'selected' : ''}>${sanitize(n)}</option>`).join('')}
           </select>
+          ${isAdmin() ? `
           <select onchange="window.updateHistFilter('histUser', this.value)" class="px-3.5 py-2 rounded-full border border-gray-200 text-xs bg-white outline-none">
             <option value="">Semua Pengambil/Penginput</option>
             ${allActors.map(n => `<option value="${sanitize(n)}" ${state.histUser === n ? 'selected' : ''}>${sanitize(n)}</option>`).join('')}
-          </select>
+          </select>` : ''}
         </div>
 
         <!-- Split Dark-Indigo Panel (Sesuai Gambar Referensi) -->
@@ -3218,27 +3415,128 @@
       const u = state.currentUser;
       const initials = (u.namaLengkap || 'US').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
       el.innerHTML = `
-        <div class="max-w-xl bento-card p-6 lg:p-8 space-y-6">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B5CE6] to-[#7C73F5] text-white text-xl font-extrabold flex items-center justify-center shadow-lg">${initials}</div>
-            <div>
-              <h3 class="text-lg font-bold text-gray-900">${sanitize(u.namaLengkap)}</h3>
-              <p class="text-xs text-gray-500">${sanitize(u.jabatan || (isAdmin() ? 'Pengelola Barang' : 'Pengambil Barang'))}</p>
-              <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold ${isAdmin() ? 'bg-[#14161F] text-white' : 'bg-indigo-50 text-[#5B5CE6]'}">${isAdmin() ? 'Pengelola Barang (Full Access)' : 'Pengambil Barang (Limited Access)'}</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-5xl">
+          <div class="${isAdmin() ? 'lg:col-span-7' : 'lg:col-span-6'} bento-card p-6 lg:p-8 space-y-6 h-fit">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5B5CE6] to-[#7C73F5] text-white text-xl font-extrabold flex items-center justify-center shadow-lg shrink-0">${initials}</div>
+              <div class="min-w-0">
+                <h3 class="text-lg font-bold text-gray-900 truncate">${sanitize(u.namaLengkap)}</h3>
+                <p class="text-xs text-gray-500 truncate">${sanitize(u.jabatan || (isAdmin() ? 'Pengelola Barang' : 'Pengambil Barang'))}</p>
+                <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold ${isAdmin() ? 'bg-[#14161F] text-white' : 'bg-indigo-50 text-[#5B5CE6]'}">${isAdmin() ? 'Pengelola Barang (Full Access)' : 'Pengambil Barang (Limited Access)'}</span>
+              </div>
             </div>
+            <div class="divide-y divide-gray-100 text-xs border-t border-b border-gray-100">
+              <div class="py-3 flex justify-between gap-3"><span class="text-gray-500">Username / Email</span><span class="font-semibold text-gray-900 truncate">${sanitize(u.username)}</span></div>
+              <div class="py-3 flex justify-between gap-3"><span class="text-gray-500">Instansi</span><span class="font-semibold text-gray-900 truncate">${sanitize(state.settings.namaInstansi)}</span></div>
+              <div class="py-3 flex justify-between gap-3"><span class="text-gray-500">Mode Database</span><span class="font-semibold ${IS_PREVIEW ? 'text-amber-600' : 'text-emerald-600'}">${IS_PREVIEW ? 'Mode Preview (In-Memory)' : 'Firebase Firestore (Produksi)'}</span></div>
+              <div class="py-3 flex justify-between gap-3"><span class="text-gray-500">Batas Sesi Auto-Logout</span><span class="font-semibold text-gray-900">${state.settings.sessionTimeoutMenit} Menit</span></div>
+            </div>
+            <button type="button" onclick="window.confirmLogout()" class="w-full py-3 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-right-from-bracket"></i> Keluar dari Akun (Logout)
+            </button>
           </div>
-          <div class="divide-y divide-gray-100 text-xs border-t border-b border-gray-100">
-            <div class="py-3 flex justify-between"><span class="text-gray-500">Username / Email</span><span class="font-semibold text-gray-900">${sanitize(u.username)}</span></div>
-            <div class="py-3 flex justify-between"><span class="text-gray-500">Instansi</span><span class="font-semibold text-gray-900">${sanitize(state.settings.namaInstansi)}</span></div>
-            <div class="py-3 flex justify-between"><span class="text-gray-500">Mode Database</span><span class="font-semibold ${IS_PREVIEW ? 'text-amber-600' : 'text-emerald-600'}">${IS_PREVIEW ? 'Mode Preview (In-Memory)' : 'Firebase Firestore (Produksi)'}</span></div>
-            <div class="py-3 flex justify-between"><span class="text-gray-500">Batas Sesi Auto-Logout</span><span class="font-semibold text-gray-900">${state.settings.sessionTimeoutMenit} Menit</span></div>
-          </div>
-          <button type="button" onclick="window.confirmLogout()" class="w-full py-3 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-right-from-bracket"></i> Keluar dari Akun (Logout)
-          </button>
+
+          ${!isAdmin() ? `
+          <!-- Form Ganti Password Mandiri (Khusus Pengambil Barang) -->
+          <div class="lg:col-span-6 bento-card p-6 lg:p-8 h-fit">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#5B5CE6] flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-key"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-gray-900">Ganti Password</h4>
+                <p class="text-xs text-gray-500">Perbarui kata sandi akun Anda secara mandiri.</p>
+              </div>
+            </div>
+            <form id="form-change-password" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Password Lama *</label>
+                <div class="relative">
+                  <input id="pwd-old" name="oldPassword" type="password" required placeholder="Masukkan password saat ini"
+                    class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-gray-200 text-xs outline-none focus:border-[#5B5CE6]" />
+                  <button type="button" onclick="window.toggleInputPwd('pwd-old', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600">
+                    <i class="fa-regular fa-eye text-xs"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Password Baru * (Min. 6 karakter)</label>
+                <div class="relative">
+                  <input id="pwd-new" name="newPassword" type="password" required minlength="6" placeholder="Masukkan password baru"
+                    class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-gray-200 text-xs outline-none focus:border-[#5B5CE6]" />
+                  <button type="button" onclick="window.toggleInputPwd('pwd-new', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600">
+                    <i class="fa-regular fa-eye text-xs"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Konfirmasi Password Baru *</label>
+                <div class="relative">
+                  <input id="pwd-confirm" name="confirmPassword" type="password" required minlength="6" placeholder="Ulangi password baru"
+                    class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-gray-200 text-xs outline-none focus:border-[#5B5CE6]" />
+                  <button type="button" onclick="window.toggleInputPwd('pwd-confirm', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600">
+                    <i class="fa-regular fa-eye text-xs"></i>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-full bg-[#5B5CE6] hover:bg-indigo-700 text-white text-xs font-bold shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-shield-check"></i> Simpan Password Baru
+              </button>
+            </form>
+          </div>` : ''}
         </div>
       `;
+
+      const pwdForm = document.getElementById('form-change-password');
+      if (pwdForm) {
+        pwdForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const oldPwd = fd.get('oldPassword') || '';
+          const newPwd = fd.get('newPassword') || '';
+          const confirmPwd = fd.get('confirmPassword') || '';
+
+          if (newPwd.length < 6) {
+            return showToast('warning', 'Password baru minimal 6 karakter.');
+          }
+          if (newPwd !== confirmPwd) {
+            return showToast('error', 'Konfirmasi password baru tidak cocok.');
+          }
+
+          const dbUser = state.users.find(x => x.id === u.id);
+          const currentHash = dbUser?.passwordHash || u.passwordHash;
+          const oldHash = await hashPassword(oldPwd);
+
+          if (currentHash && oldHash !== currentHash) {
+            return showToast('error', 'Password lama tidak sesuai.');
+          }
+
+          try {
+            const newHash = await hashPassword(newPwd);
+            await dbUpdate('users', u.id, { passwordHash: newHash });
+            state.currentUser.passwordHash = newHash;
+            saveSession(state.currentUser, Boolean(localStorage.getItem(SESSION_STORAGE_KEY)));
+            e.target.reset();
+            showToast('success', 'Password berhasil diperbarui!');
+          } catch (err) {
+            showToast('error', 'Gagal memperbarui password: ' + err.message);
+          }
+        });
+      }
     }
+
+    window.toggleInputPwd = function(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const icon = btn?.querySelector('i');
+      if (!inp) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        if (icon) icon.className = 'fa-regular fa-eye-slash text-xs';
+      } else {
+        inp.type = 'password';
+        if (icon) icon.className = 'fa-regular fa-eye text-xs';
+      }
+    };
 
     // ==================== MODAL HELPERS & JAM REALTIME ====================
     function openModal(title, bodyHtml) {
@@ -3252,8 +3550,24 @@
 
     function startClock() {
       const tick = () => {
-        const el = document.getElementById('header-clock');
-        if (el) el.textContent = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
+        const now = new Date();
+        const dateEl = document.getElementById('header-date');
+        const clockEl = document.getElementById('header-clock');
+        if (dateEl) {
+          dateEl.textContent = now.toLocaleDateString('id-ID', {
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+        }
+        if (clockEl) {
+          clockEl.textContent = now.toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          }) + ' WIB';
+        }
       };
       tick();
       setInterval(tick, 1000);
@@ -3273,6 +3587,62 @@
     }
 
     // ==================== BOOTSTRAP APLIKASI ====================
+    async function restoreSession() {
+      const saved = loadSavedSession();
+      if (IS_PREVIEW) {
+        if (!saved) return;
+        const matched = state.users.find(u =>
+          (u.id === saved.id || (u.username || '').toLowerCase() === (saved.username || '').toLowerCase()) &&
+          u.role === saved.role &&
+          u.status !== 'Nonaktif'
+        );
+        if (matched) {
+          await completeLogin(matched, { isRestore: true });
+        } else {
+          clearSavedSession();
+        }
+        return;
+      }
+
+      // Mode Produksi: Cek Firebase Auth (Admin) terlebih dahulu, lalu sesi Pengambil Barang (User)
+      if (fbAuth && fbMod.onAuthStateChanged) {
+        const fbUser = await new Promise((resolve) => {
+          const unsub = fbMod.onAuthStateChanged(fbAuth, (user) => {
+            unsub();
+            resolve(user);
+          });
+        });
+        if (fbUser) {
+          await syncAllFromFirestore();
+          await completeLogin({
+            id: fbUser.uid,
+            username: fbUser.email,
+            namaLengkap: fbUser.displayName || state.settings.namaPengurus || 'Pengelola Barang',
+            role: 'admin',
+            jabatan: 'Pengelola Barang / Admin'
+          }, { isRestore: true });
+          return;
+        }
+      }
+
+      if (saved && saved.role === 'user' && fbDb) {
+        try {
+          await syncAllFromFirestore();
+          const freshUser = state.users.find(u =>
+            (u.id === saved.id || (u.username || '').toLowerCase() === (saved.username || '').toLowerCase()) &&
+            u.status !== 'Nonaktif'
+          );
+          if (freshUser) {
+            await completeLogin({ ...freshUser, role: 'user' }, { isRestore: true });
+          } else {
+            clearSavedSession();
+          }
+        } catch (_) {
+          clearSavedSession();
+        }
+      }
+    }
+
     async function bootstrap() {
       startClock();
       registerInlineServiceWorker();
@@ -3284,6 +3654,12 @@
       applyThemeUI();
       syncLogoUI();
       setupLoginEvents();
+      await restoreSession();
+      const loader = document.getElementById('boot-loader');
+      if (loader) loader.classList.add('hidden');
+      if (!state.currentUser) {
+        document.getElementById('login-view').classList.remove('hidden');
+      }
     }
 
     bootstrap();
