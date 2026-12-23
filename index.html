@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#5B5CE6" />
-  <title>SiPRIMA | SMA Negeri 38 Jakarta</title>
-  <link rel="icon" type="image/png" href="logo png samping.png">
+  <title>SIM-INVENTORI | SMA Negeri 38 Jakarta</title>
 
   <!-- PWA Manifest sebagai Data URI (Single-File PWA) -->
   <link rel="manifest" href='data:application/manifest+json,{"name":"Sistem Inventori SMA Negeri 38 Jakarta","short_name":"Inventori 38","start_url":".","display":"standalone","background_color":"#F4F5F7","theme_color":"#5B5CE6","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%235B5CE6%27/%3E%3Ctext x=%2750%27 y=%2766%27 font-size=%2748%27 font-family=%27sans-serif%27 font-weight=%27bold%27 fill=%27white%27 text-anchor=%27middle%27%3E38%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}' />
@@ -450,11 +449,11 @@
           <div class="relative z-10">
             <div class="flex items-center gap-3 mb-8">
               <div id="login-logo-box" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5B5CE6] to-[#7C73F5] flex items-center justify-center shadow-lg overflow-hidden ring-2 ring-white/15 shrink-0">
-                <img id="login-logo-img" src="logo png samping.png" alt="Logo SMA Negeri 38 Jakarta" class="w-full h-full object-contain hidden" />
+                <img id="login-logo-img" src="logo-sman38.png" alt="Logo SMA Negeri 38 Jakarta" class="w-full h-full object-contain hidden" />
                 <i id="login-logo-fallback" class="fa-solid fa-boxes-stacked text-lg text-white"></i>
               </div>
               <div>
-                <h1 class="font-extrabold text-lg tracking-tight leading-none">SiPRIMA</h1>
+                <h1 class="font-extrabold text-lg tracking-tight leading-none">SIM-INVENTORI</h1>
                 <p class="text-xs text-gray-400 mt-1">SMA Negeri 38 Jakarta</p>
               </div>
             </div>
@@ -479,8 +478,8 @@
           </div>
 
           <div class="relative z-10 mt-6 pt-4 border-t border-white/10 text-xs text-gray-400 flex items-center justify-between">
-            <span>&copy; 2027 SMA Negeri 38 Jakarta</span>
-            <span class="px-2.5 py-1 rounded-full bg-white/10 text-white font-medium">SiPRIMA v2.0</span>
+            <span>&copy; 2026 SMA Negeri 38 Jakarta</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-white font-medium">Enterprise v2.0</span>
           </div>
         </div>
 
@@ -565,11 +564,11 @@
         <div class="sidebar-brand-header p-5 flex items-center justify-between border-b border-white/10">
           <div onclick="window.goToHomeDashboard()" title="Kembali ke Dashboard" class="sidebar-brand-row flex items-center gap-3 min-w-0 cursor-pointer group">
             <div id="sidebar-logo-box" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#5B5CE6] to-[#7C73F5] flex items-center justify-center shadow-md overflow-hidden ring-2 ring-white/15 group-hover:ring-indigo-400 transition shrink-0">
-              <img id="sidebar-logo-img" src="logo png samping.png" alt="Logo SMA Negeri 38 Jakarta" class="w-full h-full object-contain hidden" />
+              <img id="sidebar-logo-img" src="logo-sman38.png" alt="Logo SMA Negeri 38 Jakarta" class="w-full h-full object-contain hidden" />
               <i id="sidebar-logo-fallback" class="fa-solid fa-boxes-stacked text-white"></i>
             </div>
             <div class="sidebar-brand-text min-w-0">
-              <div class="font-extrabold text-sm tracking-tight leading-tight truncate group-hover:text-indigo-300 transition">SiPRIMA</div>
+              <div class="font-extrabold text-sm tracking-tight leading-tight truncate group-hover:text-indigo-300 transition">SIM-INVENTORI</div>
               <div class="text-[11px] text-gray-400 truncate">SMA Negeri 38 Jakarta</div>
             </div>
           </div>
@@ -681,16 +680,16 @@
     const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
 
     // PATH FILE LOGO LOKAL (Ubah sesuai lokasi gambar lokal Anda, misal: "assets/logo-sman38.png")
-    const DEFAULT_LOGO_SRC = "logo png samping.png";
+    const DEFAULT_LOGO_SRC = "logo-sman38.png";
 
     // PASTE FIREBASE CONFIG ANDA DI SINI
     const firebaseConfig = {
-  apiKey: "AIzaSyB5x-geBCihkKBw8XQUPwT3a0lfChYV78I",
-  authDomain: "siprima2.firebaseapp.com",
-  projectId: "siprima2",
-  storageBucket: "siprima2.firebasestorage.app",
-  messagingSenderId: "604433108880",
-  appId: "1:604433108880:web:1ecc92c712835129d9ad15"
+      apiKey: "AIzaSyB5x-geBCihkKBw8XQUPwT3a0lfChYV78I",
+      authDomain: "siprima2.firebaseapp.com",
+      projectId: "siprima2",
+      storageBucket: "siprima2.firebasestorage.app",
+      messagingSenderId: "604433108880",
+      appId: "1:604433108880:web:1ecc92c712835129d9ad15"
     };
 
     // ==================== IMPORT FIREBASE SDK (DINAMIS HANYA SAAT PRODUKSI) ====================
@@ -753,6 +752,14 @@
 
     function generateId(prefix) {
       return `${prefix}-${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).substring(2, 5).toUpperCase()}`;
+    }
+
+    function compareKodeBarang(a, b) {
+      return String(a || '').localeCompare(String(b || ''), 'id', { numeric: true, sensitivity: 'base' });
+    }
+
+    function sortItemsByKode(list) {
+      return [...(list || [])].sort((a, b) => compareKodeBarang(a.kodeBarang ?? a.kode, b.kodeBarang ?? b.kode));
     }
 
     // ==================== TOAST NOTIFICATION (SWEETALERT2) ====================
@@ -1168,12 +1175,12 @@
           tabAdmin.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#14161F] text-white shadow';
           tabUser.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all text-gray-600 hover:text-gray-900';
           idLabel.textContent = 'Email Pengelola Barang (Admin)';
-          idInput.placeholder = 'Username';
+          idInput.placeholder = 'contoh: admin@sman38jkt.sch.id';
         } else {
           tabUser.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#5B5CE6] text-white shadow';
           tabAdmin.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all text-gray-600 hover:text-gray-900';
           idLabel.textContent = 'Username Pengambil Barang';
-          idInput.placeholder = 'Username';
+          idInput.placeholder = 'contoh: budi.guru';
         }
       };
 
@@ -1472,7 +1479,7 @@
 
     function getLowStockItems() {
       const limit = Number(state.settings.batasStokMenipis) || 10;
-      return state.items.filter(i => Number(i.jumlah) <= limit);
+      return sortItemsByKode(state.items.filter(i => Number(i.jumlah) <= limit));
     }
 
     function updateLowStockBadge() {
@@ -1523,7 +1530,7 @@
           .map(t => ({ ...t, _type: 'KELUAR', _actor: t.namaPengambil }))
       ].sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '')).slice(0, 30);
 
-      const latestItems = [...state.items].slice(-5).reverse();
+      const latestItems = sortItemsByKode(state.items);
 
       el.innerHTML = `
         <!-- 5 Card Statistik Premium -->
@@ -1592,7 +1599,7 @@
                   <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-bell text-xs"></i></span>
                 </div>
                 <div class="dark-scroll space-y-2 overflow-y-auto flex-1 lg:min-h-0 pr-1">
-                  ${lowStock.length === 0 ? '<p class="text-xs text-indigo-100 py-4">Semua stok dalam batas aman.</p>' : lowStock.slice(0, 6).map(i => `
+                  ${lowStock.length === 0 ? '<p class="text-xs text-indigo-100 py-4">Semua stok dalam batas aman.</p>' : lowStock.map(i => `
                     <div class="bg-white/15 backdrop-blur-xs rounded-xl p-2.5 flex items-center justify-between">
                       <div class="min-w-0">
                         <div class="text-xs font-bold truncate">${sanitize(i.namaBarang)}</div>
@@ -1730,11 +1737,13 @@
 
       list.sort((a, b) => {
         const key = state.itemSortBy;
-        const av = key === 'jumlah' ? Number(a[key] || 0) : String(a[key] || '').toLowerCase();
-        const bv = key === 'jumlah' ? Number(b[key] || 0) : String(b[key] || '').toLowerCase();
-        if (av < bv) return state.itemSortDir === 'asc' ? -1 : 1;
-        if (av > bv) return state.itemSortDir === 'asc' ? 1 : -1;
-        return 0;
+        if (key === 'jumlah') {
+          const av = Number(a[key] || 0);
+          const bv = Number(b[key] || 0);
+          return state.itemSortDir === 'asc' ? av - bv : bv - av;
+        }
+        const cmp = compareKodeBarang(a[key], b[key]);
+        return state.itemSortDir === 'asc' ? cmp : -cmp;
       });
       return list;
     }
@@ -2121,7 +2130,7 @@
 
       const renderOptions = (query = '') => {
         const q = query.toLowerCase();
-        const matches = state.items.filter(i =>
+        const matches = sortItemsByKode(state.items).filter(i =>
           (i.namaBarang || '').toLowerCase().includes(q) ||
           (i.kodeBarang || '').toLowerCase().includes(q)
         );
@@ -2257,6 +2266,7 @@
         const existing = state.cartIn.find(c => c.itemId === item.id);
         if (existing) existing.qty += qty;
         else state.cartIn.push({ itemId: item.id, kode: item.kodeBarang, nama: item.namaBarang, qty, satuan: item.satuan, kategori: item.kategori });
+        state.cartIn.sort((a, b) => compareKodeBarang(a.kode, b.kode));
 
         document.getElementById('in-item-search').value = '';
         document.getElementById('in-item-id').value = '';
@@ -2411,6 +2421,7 @@
 
         if (existing) existing.qty += qty;
         else state.cartOut.push({ itemId: item.id, kode: item.kodeBarang, nama: item.namaBarang, qty, satuan: item.satuan, kategori: item.kategori });
+        state.cartOut.sort((a, b) => compareKodeBarang(a.kode, b.kode));
 
         document.getElementById('out-item-search').value = '';
         document.getElementById('out-item-id').value = '';
@@ -2523,7 +2534,7 @@
     }
 
     function renderHistoryPage(el) {
-      const allItemNames = [...new Set(state.items.map(i => i.namaBarang))];
+      const allItemNames = [...new Set(sortItemsByKode(state.items).map(i => i.namaBarang))];
       const allActors = [...new Set([...state.users.map(u => u.namaLengkap)])];
 
       el.innerHTML = `
@@ -2612,7 +2623,7 @@
                 <div class="mt-4">
                   <div class="text-xs font-bold text-indigo-100 mb-2">Rincian Barang (${(selected.items || []).length} Jenis)</div>
                   <div class="space-y-2">
-                    ${(selected.items || []).map(it => `
+                    ${sortItemsByKode(selected.items || []).map(it => `
                       <div class="p-3 rounded-xl bg-black/20 flex items-center justify-between text-xs">
                         <div>
                           <div class="font-bold">${sanitize(it.nama)}</div>
@@ -2938,7 +2949,7 @@
             </select>
             <select onchange="window.updateRepFilter('repItem', this.value)" class="px-3 py-2 rounded-full border border-gray-200 text-xs bg-white outline-none">
               <option value="">Semua Barang</option>
-              ${state.items.map(i => `<option value="${sanitize(i.namaBarang)}" ${state.repItem === i.namaBarang ? 'selected' : ''}>${sanitize(i.namaBarang)}</option>`).join('')}
+              ${sortItemsByKode(state.items).map(i => `<option value="${sanitize(i.namaBarang)}" ${state.repItem === i.namaBarang ? 'selected' : ''}>${sanitize(i.namaBarang)}</option>`).join('')}
             </select>
             <select onchange="window.updateRepFilter('repUser', this.value)" class="px-3 py-2 rounded-full border border-gray-200 text-xs bg-white outline-none">
               <option value="">Semua Pengambil</option>
